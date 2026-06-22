@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untukmu, Maafkan Aku... ❤️</title>
+    <!-- Google Fonts for romantic look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Canvas for floating romantic heart/star particles -->
+    <canvas id="heart-canvas"></canvas>
+
+    <!-- Music Controller -->
+    <button id="music-toggle" class="music-btn" aria-label="Toggle Music">
+        <i class="fa-solid fa-heart disc-icon"></i>
+        <span>Putar Lagu</span>
+    </button>
+
+    <!-- STAGE 1: The Love Letter Envelope -->
+    <div id="envelope-stage" class="stage active">
+        <div class="envelope-wrapper">
+            <div class="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-paper">
+                    <h3 class="paper-title">Ada sepucuk surat untukmu...</h3>
+                    <p class="paper-hint">Ketuk segel hati merah untuk membuka suratnya ❤️</p>
+                </div>
+                <div class="envelope-seal" id="seal">
+                    <div class="seal-inner">❤️</div>
+                </div>
+            </div>
+            <p class="click-instruction">Buka Surat Ini 💌</p>
+            <a href="buat.html" class="create-own-link">Buat surat permintaan maafmu sendiri ✨</a>
+        </div>
+    </div>
+
+    <!-- STAGE 2: The Romantic Card Stage -->
+    <div id="card-stage" class="stage hidden">
+        <div class="card-container">
+            <!-- Top decorative header -->
+            <div class="card-header">
+                <div class="heart-line"></div>
+                <span class="heart-badge"><i class="fa-solid fa-heart"></i></span>
+                <div class="heart-line"></div>
+            </div>
+
+            <!-- Slide 1: Heartfelt Letter -->
+            <section class="card-slide active" data-slide="1">
+                <div class="slide-content">
+                    <h1 class="romantic-title">Maafkan Aku... 😔</h1>
+                    <div class="letter-scroll">
+                        <p id="apology-letter" class="letter-text"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 2: Memory & Illustration -->
+            <section class="card-slide" data-slide="2">
+                <div class="slide-content">
+                    <h2 class="slide-title">Kita & Kenangan Indah ✨</h2>
+                    <div class="polaroid-frame">
+                        <div class="polaroid-img-container">
+                            <img id="polaroid-image" src="couple.jpg" alt="Romantic Couple Illustration" class="polaroid-img">
+                            <div class="polaroid-overlay"></div>
+                        </div>
+                        <p class="polaroid-caption">Karena kamu adalah kebahagiaanku 💕</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 3: The Interactive Decision (Yes / No Button game) -->
+            <section class="card-slide" data-slide="3">
+                <div class="slide-content question-content">
+                    <h2 class="question-title">Apakah kamu mau memaafkanku? 🥺</h2>
+                    <p class="question-subtitle">Tolong klik salah satu tombol di bawah ini ya...</p>
+                    
+                    <div class="btn-wrap">
+                        <button id="btn-yes" class="decision-btn btn-accept">
+                            <i class="fa-solid fa-circle-check"></i> Ya, Aku Maafkan
+                        </button>
+                        <button id="btn-no" class="decision-btn btn-reject">
+                            Tidak <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 4: Celebration/Success Slide -->
+            <section class="card-slide" data-slide="4">
+                <div class="slide-content success-content">
+                    <div class="success-heart-animation">
+                        <i class="fa-solid fa-heart-circle-check animate-pulse"></i>
+                    </div>
+                    <h2 class="success-title">Terima Kasih, Sayang! 💖</h2>
+                    <p class="success-message">
+                        Aku berjanji akan terus belajar menjaga perasaanmu dengan lebih baik lagi. Terima kasih sudah berbesar hati memaafkan aku. Aku sayang kamu! 👩‍❤️‍👨
+                    </p>
+                    <div class="cuddle-deco">✨ Hugs & Kisses ✨</div>
+                </div>
+            </section>
+
+            <!-- Navigation Controls -->
+            <div class="nav-controls" id="nav-controls">
+                <button class="nav-btn prev-btn" id="prev-btn" disabled>
+                    <i class="fa-solid fa-angle-left"></i> Sebelumnya
+                </button>
+                <button class="nav-btn next-btn" id="next-btn">
+                    Selanjutnya <i class="fa-solid fa-angle-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript script link -->
+    <script src="script.js"></script>
+</body>
+</html>
